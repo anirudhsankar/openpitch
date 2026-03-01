@@ -1,0 +1,45 @@
+# OpenPitch — Example Configuration
+# Copy this file and customize for your tournament
+
+match:
+  name: "Sunday League Match"
+  teams:
+    home: "Team A"
+    away: "Team B"
+  pitch_type: "7v7"  # Options: 5v5, 7v7, 11v11
+
+cameras:
+  - id: cam1
+    url: "rtsp://192.168.1.101:554/stream"
+    position: "sideline_left"
+    height_meters: 5.0
+  - id: cam2
+    url: "rtsp://192.168.1.102:554/stream"
+    position: "sideline_right"
+    height_meters: 5.0
+  - id: cam3
+    url: "rtsp://192.168.1.103:554/stream"
+    position: "birds_eye"
+    height_meters: 8.0
+  - id: cam4
+    url: "rtsp://192.168.1.104:554/stream"
+    position: "behind_goal_a"
+    height_meters: 3.0
+
+processing:
+  detection_model: "yolov8s"  # yolov8n (fast) | yolov8s (balanced) | yolov8m (accurate)
+  tracker: "bytetrack"
+  target_fps: 15
+  device: "cuda:0"  # cuda:0 | cpu
+  confidence_threshold: 0.3
+
+analysis:
+  llm_provider: "openai"  # openai | anthropic | google
+  llm_model: "gpt-4o"
+  analysis_interval_seconds: 300  # LLM analysis every 5 minutes
+
+output:
+  save_tracking_data: true
+  save_annotated_video: false
+  generate_report: true
+  output_dir: "results/"

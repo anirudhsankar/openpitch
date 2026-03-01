@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "openpitch"
+version = "0.1.0"
+description = "Open-source AI match analysis for grassroots football"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "OpenPitch Contributors"},
+]
+keywords = ["football", "soccer", "computer-vision", "sports-analytics", "ai", "yolo", "tracking"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+dependencies = [
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "ultralytics>=8.1.0",
+    "supervision>=0.18.0",
+    "torch>=2.1.0",
+    "pyyaml>=6.0",
+    "click>=8.1.0",
+    "rich>=13.0",
+    "Pillow>=10.0",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+llm = [
+    "openai>=1.12.0",
+    "anthropic>=0.18.0",
+    "google-generativeai>=0.4.0",
+]
+dashboard = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "websockets>=12.0",
+    "jinja2>=3.1.0",
+]
+visualization = [
+    "matplotlib>=3.7.0",
+    "mplsoccer>=1.2.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.2.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+all = [
+    "openpitch[llm,dashboard,visualization,dev]",
+]
+
+[project.scripts]
+openpitch = "openpitch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/YOUR_USERNAME/openpitch"
+Repository = "https://github.com/YOUR_USERNAME/openpitch"
+Documentation = "https://github.com/YOUR_USERNAME/openpitch/wiki"
+"Bug Tracker" = "https://github.com/YOUR_USERNAME/openpitch/issues"
+
+[tool.setuptools.packages.find]
+include = ["openpitch*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
